@@ -1,0 +1,25 @@
+class Solution {
+public:
+    int scoresSum(vector<int>& nums) {
+          int total = 0;
+
+        for (int num : nums) {
+            int freq[10] = {0};
+
+            while (num > 0) {
+                int digit = num % 10;
+                freq[digit]++;
+                num /= 10;
+            }
+
+
+            for (int i = 0; i < 10; i++) {
+                if (freq[i] >= 2) {
+                    total += i * freq[i];
+                }
+            }
+        }
+
+        return total;
+    }
+};
